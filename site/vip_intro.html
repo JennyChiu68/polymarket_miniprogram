@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>市场赔率数据表 - VIP介绍</title>
+    <style>
+      :root {
+        --bg: #f3ece2;
+        --ink: #3b2a21;
+        --muted: #7b6658;
+        --line: rgba(126, 95, 73, 0.24);
+        --card: #fcf8f3;
+        --gold-1: #e2be7a;
+        --gold-2: #bf8d45;
+        --brand: #875238;
+        --brand-soft: #ad7857;
+        --good: #2d845f;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: radial-gradient(circle at 12% 0%, #f8f3eb 0%, var(--bg) 56%, #e6d8c9 100%);
+        color: var(--ink);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      }
+
+      .page {
+        max-width: 430px;
+        margin: 0 auto;
+        min-height: 100dvh;
+        padding: 14px 10px 84px;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--card);
+        box-shadow: 0 10px 24px rgba(71, 44, 27, 0.08);
+      }
+
+      .hero {
+        padding: 14px;
+        background:
+          linear-gradient(135deg, rgba(251, 245, 235, 0.97), rgba(244, 233, 217, 0.95)),
+          radial-gradient(circle at 100% 0%, rgba(197, 146, 86, 0.2), transparent 40%);
+      }
+
+      .hero-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .hero-tag {
+        margin: 0;
+        font-size: 12px;
+        color: #8c6a4f;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+      }
+
+      .hero-icons {
+        width: 70px;
+        height: 46px;
+        position: relative;
+      }
+
+      .gold-bar {
+        position: absolute;
+        border-radius: 6px;
+        border: 1px solid rgba(98, 61, 27, 0.22);
+        background: linear-gradient(145deg, var(--gold-1), var(--gold-2));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      }
+
+      .gold-bar.a {
+        width: 28px;
+        height: 40px;
+        right: 30px;
+        top: 4px;
+        transform: rotate(-10deg);
+      }
+
+      .gold-bar.b {
+        width: 24px;
+        height: 34px;
+        right: 4px;
+        top: 8px;
+        transform: rotate(9deg);
+      }
+
+      h1 {
+        margin: 10px 0 6px;
+        font-size: 35px;
+        line-height: 1.06;
+        color: #6d3a22;
+        font-family: "Songti SC", "STSong", serif;
+      }
+
+      .hero-sub {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .hero-points {
+        margin: 10px 0 0;
+        padding-left: 18px;
+        display: grid;
+        gap: 4px;
+        color: #5f4b3d;
+        font-size: 13px;
+      }
+
+      .section {
+        margin-top: 10px;
+        padding: 12px;
+      }
+
+      .section h2 {
+        margin: 0;
+        font-size: 22px;
+        color: #3d2a21;
+      }
+
+      .value-grid,
+      .kpi-grid,
+      .flow-grid {
+        margin-top: 10px;
+        display: grid;
+        gap: 8px;
+      }
+
+      .value-item,
+      .flow-step,
+      .kpi-item {
+        border: 1px solid rgba(124, 93, 72, 0.2);
+        border-radius: 12px;
+        background: linear-gradient(180deg, #fdf9f4 0%, #f6eee2 100%);
+      }
+
+      .value-item,
+      .flow-step {
+        padding: 10px;
+      }
+
+      .idx {
+        margin: 0;
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        color: #fff;
+        background: linear-gradient(135deg, var(--brand), var(--brand-soft));
+      }
+
+      .value-item h3,
+      .flow-step h3 {
+        margin: 8px 0 4px;
+        font-size: 19px;
+        line-height: 1.3;
+        color: #593323;
+      }
+
+      .flow-step h3 {
+        font-size: 17px;
+        margin-bottom: 2px;
+      }
+
+      .value-item p,
+      .flow-step p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.55;
+        color: #5f4b3d;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .kpi-item {
+        padding: 10px 8px;
+        text-align: center;
+      }
+
+      .kpi-num {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.1;
+        color: #6a3e29;
+        font-weight: 800;
+      }
+
+      .kpi-label {
+        margin: 4px 0 0;
+        font-size: 12px;
+        color: #715b4c;
+        line-height: 1.35;
+      }
+
+      .scene-list {
+        margin: 10px 0 0;
+        padding-left: 18px;
+        display: grid;
+        gap: 6px;
+        color: #5c4739;
+        font-size: 13px;
+      }
+
+      .rights {
+        margin-top: 10px;
+        border-top: 1px dashed rgba(124, 95, 73, 0.32);
+        padding-top: 10px;
+      }
+
+      .rights .item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 0;
+        border-bottom: 1px solid rgba(127, 95, 73, 0.12);
+        font-size: 13px;
+      }
+
+      .rights .item:last-child {
+        border-bottom: 0;
+      }
+
+      .rights .on {
+        color: var(--good);
+        font-weight: 700;
+      }
+
+      .cta-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 9;
+        padding: 10px;
+        background: rgba(248, 241, 232, 0.96);
+        border-top: 1px solid rgba(127, 95, 73, 0.2);
+        backdrop-filter: blur(4px);
+      }
+
+      .cta-inner {
+        max-width: 430px;
+        margin: 0 auto;
+      }
+
+      .cta-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        border: 0;
+        border-radius: 12px;
+        height: 46px;
+        color: #fff;
+        text-decoration: none;
+        font-size: 17px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #8c5539, #b77f5a);
+        box-shadow: 0 8px 18px rgba(113, 70, 45, 0.28);
+      }
+
+      .cta-tip {
+        margin: 6px 0 0;
+        text-align: center;
+        font-size: 11px;
+        color: #856f60;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="card hero">
+        <div class="hero-top">
+          <p class="hero-tag">金十数据 VIP 功能介绍</p>
+          <div class="hero-icons" aria-hidden="true">
+            <i class="gold-bar a"></i>
+            <i class="gold-bar b"></i>
+          </div>
+        </div>
+        <h1>市场赔率数据表</h1>
+        <p class="hero-sub">把分散赔率变成可执行信息：你关心什么、市场如何定价、下一步看什么。</p>
+        <ul class="hero-points">
+          <li>聚焦金融与宏观主题：黄金、白银、原油、外汇、地缘、美联储等。</li>
+          <li>支持多情景赔率结构，不局限“是/否”二元视角。</li>
+          <li>展示赔率结构与核心解读，帮助快速识别市场共识与分歧。</li>
+          <li>仅用于信息研究，不提供任何交易入口。</li>
+        </ul>
+      </section>
+
+      <section class="card section">
+        <h2>你将看到什么</h2>
+        <div class="value-grid">
+          <article class="value-item">
+            <p class="idx">01</p>
+            <h3>赔率看板</h3>
+            <p>按“重点关注 / 市场热议”动态轮换，优先呈现最值得跟踪的关键主题赔率。</p>
+          </article>
+          <article class="value-item">
+            <p class="idx">02</p>
+            <h3>热点主题</h3>
+            <p>按主概率排序，快速看清当日最具代表性的市场事件，减少信息噪音。</p>
+          </article>
+          <article class="value-item">
+            <p class="idx">03</p>
+            <h3>VIP解读</h3>
+            <p>每个事件给出“VIP视角 / 市场焦点 / 关注触发点”，告诉你该看哪里、为何关注。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card section">
+        <h2>为什么值得开通</h2>
+        <div class="kpi-grid">
+          <div class="kpi-item">
+            <p class="kpi-num">实时性</p>
+            <p class="kpi-label">完成当日主线扫描</p>
+          </div>
+          <div class="kpi-item">
+            <p class="kpi-num">多主题</p>
+            <p class="kpi-label">金融宏观主题覆盖</p>
+          </div>
+          <div class="kpi-item">
+            <p class="kpi-num">赔率+解读</p>
+            <p class="kpi-label">数字与文字同步呈现</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card section">
+        <h2>开通后怎么用（3步）</h2>
+        <div class="flow-grid">
+          <article class="flow-step">
+            <p class="idx">STEP 1</p>
+            <h3>先看主线赔率</h3>
+            <p>先看赔率看板，快速确定今天市场在定价哪些核心问题。</p>
+          </article>
+          <article class="flow-step">
+            <p class="idx">STEP 2</p>
+            <h3>再看VIP解读</h3>
+            <p>针对重点事件阅读“VIP视角 / 市场焦点 / 关注触发点”，明确跟踪线索。</p>
+          </article>
+          <article class="flow-step">
+            <p class="idx">STEP 3</p>
+            <h3>用热点主题复盘</h3>
+            <p>按主概率排序复盘全天变化，判断预期是收敛还是扩散。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card section">
+        <h2>谁更适合开通</h2>
+        <ul class="scene-list">
+          <li>宏观事件前后，快速查看市场预期收敛或扩散。</li>
+          <li>热点新闻出现后，判断是短线情绪还是中线定价变化。</li>
+          <li>跨资产联动观察时，用赔率信号做补充验证。</li>
+          <li>希望减少长文检索时间，用结构化视图提升日常跟踪效率。</li>
+        </ul>
+      </section>
+
+      <section class="card section">
+        <h2>开通后可用权益</h2>
+        <div class="rights">
+          <div class="item"><span>实时赔率更新与主题轮换</span><span class="on">已包含</span></div>
+          <div class="item"><span>完整事件卡与多情景结构</span><span class="on">已包含</span></div>
+          <div class="item"><span>VIP视角/市场焦点/触发点解读</span><span class="on">已包含</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="cta-bar">
+      <div class="cta-inner">
+        <a class="cta-btn" href="./index.html">立即开通 VIP</a>
+        <p class="cta-tip">开通后可查看完整实时内容与全量解读</p>
+      </div>
+    </footer>
+  </body>
+</html>

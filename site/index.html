@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>市场赔率数据表</title>
+    <style>
+      :root {
+        --bg: #f4ede4;
+        --panel: #fcf8f3;
+        --line: rgba(124, 95, 73, 0.18);
+        --ink: #3f2c22;
+        --muted: #7b6658;
+        --brand: #8b5539;
+        --brand-2: #b67e58;
+        --focus: #9e6a43;
+        --talk: #4d749c;
+        --shadow: 0 16px 36px rgba(72, 44, 27, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background:
+          radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.82), transparent 34%),
+          linear-gradient(180deg, #f8f3ec 0%, var(--bg) 54%, #e9dccd 100%);
+        color: var(--ink);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      }
+
+      .page {
+        max-width: 430px;
+        margin: 0 auto;
+        min-height: 100dvh;
+        padding: 14px 10px 92px;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+      }
+
+      .hero {
+        padding: 16px;
+        background:
+          linear-gradient(135deg, rgba(255, 250, 244, 0.98), rgba(245, 234, 220, 0.96)),
+          radial-gradient(circle at 100% 0%, rgba(197, 146, 86, 0.22), transparent 42%);
+      }
+
+      .hero-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .brand {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 800;
+        color: #8c6b50;
+      }
+
+      h1 {
+        margin: 10px 0 8px;
+        font-size: 34px;
+        line-height: 1.06;
+        color: #6b3922;
+        font-family: "Songti SC", "STSong", serif;
+      }
+
+      .hero-sub {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+
+      .hero-mark {
+        flex: 0 0 auto;
+        min-width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, rgba(229, 190, 122, 0.95), rgba(191, 141, 69, 0.92));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        transform: rotate(-6deg);
+      }
+
+      .meta-row {
+        margin-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: #806b5d;
+      }
+
+      .status {
+        margin-top: 12px;
+        padding: 12px 14px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .status-label {
+        margin: 0;
+        font-size: 12px;
+        color: #8a7566;
+      }
+
+      .status-time {
+        margin: 2px 0 0;
+        font-size: 28px;
+        line-height: 1.1;
+        font-weight: 800;
+        color: #4a2f24;
+      }
+
+      .refresh-btn {
+        border: 0;
+        border-radius: 14px;
+        padding: 12px 18px;
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        color: #fff;
+        font-size: 15px;
+        font-weight: 800;
+        box-shadow: 0 8px 18px rgba(113, 70, 45, 0.2);
+      }
+
+      .section {
+        margin-top: 12px;
+        padding: 14px;
+      }
+
+      .section-title {
+        margin: 0 0 10px;
+        font-size: 16px;
+        color: #5a3a2b;
+      }
+
+      .lead-grid {
+        display: grid;
+        gap: 10px;
+      }
+
+      .lead-item {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: linear-gradient(180deg, #fffaf5 0%, #f6eee3 100%);
+        padding: 14px;
+      }
+
+      .lead-rank {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        color: #fff;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .lead-kicker {
+        margin: 10px 0 0;
+        font-size: 12px;
+        color: #8a745f;
+        font-weight: 700;
+      }
+
+      .lead-title {
+        margin: 6px 0 0;
+        font-size: 17px;
+        line-height: 1.45;
+        font-weight: 800;
+        color: #563325;
+      }
+
+      .lead-note {
+        margin: 8px 0 0;
+        color: #705c4d;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .tab-panel {
+        margin-top: 12px;
+        min-height: 320px;
+      }
+
+      .chip-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+      }
+
+      .chip {
+        border: 1px solid rgba(140, 86, 57, 0.12);
+        background: #e9decf;
+        color: #6c5648;
+        border-radius: 999px;
+        padding: 9px 14px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .chip.active {
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        color: #fff;
+        box-shadow: 0 6px 14px rgba(113, 70, 45, 0.18);
+      }
+
+      .stack {
+        display: grid;
+        gap: 12px;
+      }
+
+      .market-card {
+        padding: 16px;
+      }
+
+      .market-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .market-meta {
+        min-width: 0;
+      }
+
+      .market-category {
+        margin: 0;
+        font-size: 12px;
+        color: #8b6f5d;
+        font-weight: 800;
+      }
+
+      .market-title {
+        margin: 6px 0 0;
+        font-size: 21px;
+        line-height: 1.25;
+        color: #5a3223;
+        font-family: "Songti SC", "STSong", serif;
+      }
+
+      .market-updated {
+        margin: 8px 0 0;
+        font-size: 12px;
+        color: #846f60;
+      }
+
+      .badges {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        flex: 0 0 auto;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 56px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .badge-focus {
+        background: var(--focus);
+      }
+
+      .badge-talk {
+        background: var(--talk);
+      }
+
+      .interpret {
+        margin-top: 12px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(246, 238, 227, 0.9), rgba(241, 232, 220, 0.88));
+        padding: 12px;
+      }
+
+      .interpret p {
+        margin: 0;
+        color: #614d3f;
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .interpret p + p {
+        margin-top: 8px;
+      }
+
+      .scenario-list {
+        margin-top: 12px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .scenario {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: linear-gradient(180deg, #fffaf5 0%, #f8f0e6 100%);
+        padding: 14px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .scenario-title {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.45;
+        color: #543324;
+        font-weight: 800;
+      }
+
+      .scenario-due {
+        margin: 6px 0 0;
+        color: #8a7261;
+        font-size: 12px;
+      }
+
+      .scenario-right {
+        text-align: right;
+        min-width: 92px;
+      }
+
+      .scenario-prob {
+        margin: 0;
+        font-size: 44px;
+        line-height: 1;
+        font-weight: 900;
+        color: #4e2f23;
+      }
+
+      .scenario-label {
+        margin: 6px 0 0;
+        font-size: 12px;
+        color: #866f60;
+      }
+
+      .rank-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .rank-card {
+        padding: 14px;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .rank-no {
+        font-size: 14px;
+        font-weight: 900;
+        color: #9b765b;
+        width: 52px;
+      }
+
+      .rank-title {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.45;
+        color: #543324;
+        font-weight: 800;
+      }
+
+      .rank-meta {
+        margin: 6px 0 0;
+        font-size: 12px;
+        color: #816d5e;
+      }
+
+      .rank-prob {
+        font-size: 30px;
+        font-weight: 900;
+        color: #4f3024;
+      }
+
+      .vip-card {
+        padding: 15px;
+      }
+
+      .vip-card h3 {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.45;
+        color: #563426;
+      }
+
+      .vip-card p {
+        margin: 8px 0 0;
+        color: #695447;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 9;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(248, 241, 232, 0.96);
+        border-top: 1px solid rgba(124, 95, 73, 0.18);
+        backdrop-filter: blur(8px);
+      }
+
+      .bottom-nav-inner {
+        max-width: 430px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .tab-btn {
+        border: 1px solid rgba(140, 86, 57, 0.16);
+        background: rgba(234, 224, 211, 0.72);
+        color: #6b5648;
+        border-radius: 18px;
+        padding: 12px 8px;
+        font-size: 15px;
+        font-weight: 800;
+      }
+
+      .tab-btn.active {
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        color: #fff;
+        box-shadow: 0 8px 16px rgba(113, 70, 45, 0.18);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="card hero">
+        <div class="hero-top">
+          <div>
+            <p class="brand">金十数据 VIP</p>
+            <h1>市场赔率数据表</h1>
+          </div>
+          <div class="hero-mark" aria-hidden="true"></div>
+        </div>
+        <p class="hero-sub">聚合金融与宏观热点事件，以赔率结构呈现市场预期，不提供任何交易入口。</p>
+        <div class="meta-row">
+          <span>页面更新时间（北京时间）：<strong id="page-time">--</strong></span>
+        </div>
+      </section>
+
+      <section class="card status">
+        <div>
+          <p class="status-label">下次刷新</p>
+          <p class="status-time" id="countdown">120s</p>
+        </div>
+        <button class="refresh-btn" id="refresh-btn" type="button">立即刷新</button>
+      </section>
+
+      <section class="card section">
+        <h2 class="section-title">今日主线</h2>
+        <div class="lead-grid" id="lead-grid"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-content"></section>
+    </main>
+
+    <footer class="bottom-nav">
+      <div class="bottom-nav-inner">
+        <button class="tab-btn active" data-tab="board" type="button">赔率看板</button>
+        <button class="tab-btn" data-tab="topics" type="button">热点主题</button>
+        <button class="tab-btn" data-tab="vip" type="button">VIP解读</button>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

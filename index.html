@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>市场赔率数据表 Demo 入口</title>
+    <style>
+      :root {
+        --bg: #f2ebe1;
+        --panel: #fffaf4;
+        --line: rgba(124, 95, 73, 0.2);
+        --ink: #3f2c22;
+        --muted: #7b6658;
+        --brand: #8c5639;
+        --brand-2: #b57b57;
+        --shadow: 0 16px 36px rgba(72, 44, 27, 0.09);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background:
+          radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.72), transparent 34%),
+          linear-gradient(180deg, #f8f3ec 0%, var(--bg) 55%, #e9dccd 100%);
+        color: var(--ink);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      }
+
+      .page {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 40px 20px 56px;
+      }
+
+      .hero {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: linear-gradient(135deg, rgba(255, 250, 244, 0.98), rgba(246, 236, 224, 0.96));
+        padding: 28px;
+        box-shadow: var(--shadow);
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: #8f6a4f;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 58px;
+        line-height: 1.02;
+        color: #6a3923;
+        font-family: "Songti SC", "STSong", serif;
+      }
+
+      .sub {
+        margin: 14px 0 0;
+        max-width: 760px;
+        color: var(--muted);
+        font-size: 19px;
+        line-height: 1.65;
+      }
+
+      .grid {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--panel);
+        padding: 22px;
+        box-shadow: 0 12px 28px rgba(72, 44, 27, 0.06);
+      }
+
+      .card h2 {
+        margin: 0;
+        font-size: 30px;
+        color: #4a2f24;
+      }
+
+      .card p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .actions {
+        margin-top: 18px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 164px;
+        padding: 12px 18px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 800;
+        border: 1px solid rgba(140, 86, 57, 0.18);
+      }
+
+      .btn-primary {
+        color: #fff;
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      }
+
+      .btn-secondary {
+        color: var(--brand);
+        background: rgba(140, 86, 57, 0.07);
+      }
+
+      .tips {
+        margin-top: 24px;
+        border: 1px dashed rgba(124, 95, 73, 0.28);
+        border-radius: 18px;
+        padding: 16px 18px;
+        color: #725d4f;
+        font-size: 14px;
+        line-height: 1.7;
+        background: rgba(255, 250, 244, 0.56);
+      }
+
+      @media (max-width: 720px) {
+        .page {
+          padding: 18px 12px 28px;
+        }
+
+        h1 {
+          font-size: 38px;
+        }
+
+        .sub {
+          font-size: 15px;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .card h2 {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">Polymarket 小程序项目恢复包</p>
+        <h1>市场赔率数据表</h1>
+        <p class="sub">
+          这里恢复了两个核心页面：付费正式页 Demo 和非付费介绍页。文件已整理到
+          `site/` 目录，方便你继续发给技术或在本机直接打开查看。
+        </p>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>正式页 Demo</h2>
+          <p>
+            小程序风格移动端页面，包含赔率看板、热点主题、VIP 解读三类内容，以及刷新倒计时和模拟数据刷新。
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="./site/index.html">打开正式页</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>非付费介绍页</h2>
+          <p>
+            用于会员转化的介绍页面，已按你最后确认的版本恢复，包括“你将看到什么”“为什么值得开通”等模块。
+          </p>
+          <div class="actions">
+            <a class="btn btn-secondary" href="./site/vip_intro.html">打开介绍页</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="tips">
+        推荐入口：先打开 `site/index.html` 看正式页，再打开 `site/vip_intro.html`
+        看非付费介绍页。两个页面均可直接双击打开，不依赖原来误删的项目目录。
+      </section>
+    </main>
+  </body>
+</html>
